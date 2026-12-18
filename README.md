@@ -1,18 +1,20 @@
 
-# fear-history-channel-battle-for-pacific-wii
-## F.E.A.R - History Channel Battle For Pacific Wii Remake
-A remake of *History Channel Battle For Pacific Wii* — the 2007 budget first-person shooter developed by Magic Wand Productions — rebuilt in the **F.E.A.R** engine, using Vanguard's pointer aiming, gesture controls, and Wii FPS feel as the technical base.
+# history-channel-battle-for-pacific-wii-mohpsx-moh-underground
+## History Channel Battle For Pacific Wii - Medal Of Honor PSX Medal Of Honor Underground PSX Remake
+A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamWorks Interactive), built in The History Channel: Battle for the Pacific (Wii, 2008, Magic Wand Productions, CloakNT2 engine)
 
 ## Github Treeview
-[https://treegit.macosxjs.com/?url=igiteam/fear-history-channel-battle-for-pacific-wii](https://treegit.macosxjs.com/?url=igiteam/fear-history-channel-battle-for-pacific-wii)
+[https://treegit.macosxjs.com/?url=igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground](https://treegit.macosxjs.com/?url=igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground)
 
 ## Github Tree Api Direct JSON
-[https://api.github.com/repos/igiteam/fear-history-channel-battle-for-pacific-wii/git/trees/main?recursive=1](https://api.github.com/repos/igiteam/fear-history-channel-battle-for-pacific-wii/git/trees/main?recursive=1)
+[https://api.github.com/repos/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/git/trees/main?recursive=1](https://api.github.com/repos/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/git/trees/main?recursive=1)
 
 ## Base Gameplay
 [![The History Channel Battle for the Pacific Wii Gameplay](https://img.youtube.com/vi/EflobWzAjL8/hqdefault.jpg)](https://ytembed.macosxjs.com/?RWZsb2JXekFqTDg)
 
-[![F.E.A.R. Ultra Settings 4K HDR](https://img.youtube.com/vi/mJOHUblXPUY/maxresdefault.jpg)](https://ytembed.macosxjs.com/?bUpPSFVibFhQVVk)
+[![Medal Of Honor PSX](https://raw.githubusercontent.com/igiteam/Medal-Of-Honor-PSX-Recomp/refs/heads/master/launcher_assets/img/boxart.png)](https://classicgamezone.com/games/medal-of-honor)
+
+[![Medal Of Honor Underground PSX](https://raw.githubusercontent.com/FractalEngineer/Medal-Of-Honor-Underground-PSX-Recomp/master/launcher_assets/img/boxart.png)](https://classicgamezone.com/games/medal-of-honor-underground)
 
 
 ## WS11WineCX20.0.4 (macOS Big Sur 32-bit)
@@ -27,49 +29,15 @@ A remake of *History Channel Battle For Pacific Wii* — the 2007 budget first-p
 
 [https://dolphin-emu.org/](https://dolphin-emu.org/)
 
-[https://archive.org/details/fear-pc](https://archive.org/details/fear-pc)
-
 [https://vimm.net/vault/64703](https://vimm.net/vault/64703)
 
-[https://github.com/jsj2008/lithtech](https://github.com/jsj2008/lithtech)
+[Advanced%20Compiling%20__%20Jv_map.html](http://html.macosxjs.com/?url=https://github.com/igiteam/openmohaa-medal-of-honor-psx/blob/main/Advanced%20Compiling%20__%20Jv_map.html)
 
-[https://www.moddb.com/games/fear/downloads/fear-public-tools-v2](https://www.moddb.com/games/fear/downloads/fear-public-tools-v2)
+[![History Channel Battle for the Pacific Wii](https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/refs/heads/main/history-channel-battle-for-the-pacific.png)](https://vimm.net/vault/64703)
 
-[https://fear-combat.nl/FEAR-Public-Tools.html](https://fear-combat.nl/FEAR-Public-Tools.html)
+[![Medal Of Honor PSX](https://raw.githubusercontent.com/igiteam/Medal-Of-Honor-PSX-Recomp/refs/heads/master/launcher_assets/img/boxart.png)](https://archive.org/details/20240525_20240525_1245)
 
-[https://archive.org/download/fear-source-code](https://archive.org/download/fear-source-code)
-
-[https://www.moddb.com/mods/fear-coop](https://www.moddb.com/mods/fear-coop)
-
-[https://github.com/Wemino/EchoPatch/](https://github.com/Wemino/EchoPatch/)
-
-[https://community.pcgamingwiki.com/files/file/2600-fear-extraction-point-eax-fix/](https://community.pcgamingwiki.com/files/file/2600-fear-extraction-point-eax-fix/)
-
-[https://www.moddb.com/games/fear/downloads/3dsmax-7-model-import-plugin](https://www.moddb.com/games/fear/downloads/3dsmax-7-model-import-plugin)
-
-[https://www.moddb.com/mods/fear-xp-rivarez-mod/downloads/fear-hd-textures-v202](https://www.moddb.com/mods/fear-xp-rivarez-mod/downloads/fear-hd-textures-v202)
-
-[https://www.moddb.com/games/fear/downloads/lithtech-jupiter-ex-fx-decompiler](https://www.moddb.com/games/fear/downloads/lithtech-jupiter-ex-fx-decompiler)
-
-[https://www.moddb.com/games/fear/downloads/fear-playerdoll](https://www.moddb.com/games/fear/downloads/fear-playerdoll)
-
-[https://www.moddb.com/games/fear/downloads/turret-tutorial-sample-file](https://www.moddb.com/games/fear/downloads/turret-tutorial-sample-file)
-
-[https://www.moddb.com/games/fear/downloads/water-sample-level](https://www.moddb.com/games/fear/downloads/water-sample-level)
-
-[https://www.moddb.com/games/fear/downloads/helicopter-start-level](https://www.moddb.com/games/fear/downloads/helicopter-start-level)
-
-[https://www.moddb.com/games/fear/tutorials](https://www.moddb.com/games/fear/tutorials)
-
-[LithTech-Jupiter-FX Tutorials](https://www.youtube.com/playlist?list=PLb8oNKiUbnjFO0_sNfW4A80k9UWjBhVRo)
-
-[Benox50 F.E.A.R Tutorials](https://www.youtube.com/playlist?list=PLE_yJhRzcviuuQvv5pzDxoJCdk83uq5Bd)
-
-[![LithTech JupiterFX](https://raw.githubusercontent.com/igiteam/fear-dmmm-nosferatu-wrath-of-malachi/refs/heads/main/littech-jupiter.gif)](https://raw.githubusercontent.com/igiteam/fear-dmmm-nosferatu-wrath-of-malachi/refs/heads/main/littech-jupiter.gif)
-
-[![F.E.A.R.](https://raw.githubusercontent.com/igiteam/fear-dmmm-nosferatu-wrath-of-malachi/refs/heads/main/FEAR.png)](https://archive.org/details/fear-pc)
-
-[![History Channel Battle for the Pacific Wii](https://raw.githubusercontent.com/igiteam/fear-history-channel-battle-for-pacific-wii/refs/heads/main/history-channel-battle-for-the-pacific.png)](https://vimm.net/vault/64703)
+[![Medal Of Honor Underground PSX](https://raw.githubusercontent.com/FractalEngineer/Medal-Of-Honor-Underground-PSX-Recomp/master/launcher_assets/img/boxart.png)](https://archive.org/details/psx_mhonrund)
 
 
 ## Dev Environment
