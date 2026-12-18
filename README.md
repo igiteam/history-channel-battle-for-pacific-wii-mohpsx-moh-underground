@@ -1,7 +1,7 @@
 
 # history-channel-battle-for-pacific-wii-mohpsx-moh-underground
 ## History Channel Battle For Pacific Wii - Medal Of Honor PSX Medal Of Honor Underground PSX Remake
-A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamWorks Interactive), built in The History Channel: Battle for the Pacific (Wii, 2008, Magic Wand Productions, CloakNT2 engine)
+A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamWorks Interactive), built in The History Channel: Battle for the Pacific Wii.
 
 ## Github Treeview
 [https://treegit.macosxjs.com/?url=igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground](https://treegit.macosxjs.com/?url=igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground)
