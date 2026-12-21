@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Conversion Table — MoH PSX → Battle for the Pacific (Wii)</title>
+<style>
+  :root {
+    --bg:#ffffff; --panel:#f6f8fa; --panel2:#eaeef2; --border:#d0d7de;
+    --text:#1f2328; --muted:#656d76; --accent:#0969da;
+    --green:#1a7f37; --green-bg:#dafbe1;
+    --yellow:#9a6700; --yellow-bg:#fff8c5;
+    --red:#cf222e; --red-bg:#ffebe9;
+    --purple:#8250df; --purple-bg:#fbefff;
+    --tap:44px;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Mono", Menlo, monospace;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  header {
+    padding: 12px 14px 10px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header h1 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  main { padding: 0 0 40px; }
+
+  .section-title {
+    padding: 14px 14px 6px;
+    font-size: 11px; text-transform: uppercase; letter-spacing:.05em;
+    color: var(--muted); font-weight: 700;
+  }
+
+  /* table as stacked cards on phone, grid on wide */
+  .table-wrap { padding: 0 10px; }
+  .row {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 8px;
+    padding: 10px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    margin-bottom: 8px;
+  }
+  .row .num {
+    font-weight: 800; font-size: 13px; color: var(--muted);
+    text-align: right;
+  }
+  .row .body { min-width: 0; }
+  .row .pair {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+    font-size: 14px; font-weight: 600;
+  }
+  .row .pair .src { color: var(--text); }
+  .row .pair .arrow { color: var(--muted); }
+  .row .pair .dst { color: var(--accent); }
+  .row .count { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .row .desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .row .badge {
+    display: inline-block; margin-top: 6px;
+    font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel2);
+    color: var(--muted); font-weight: 600;
+  }
+  .badge.ready   { color: var(--green);  background: var(--green-bg);  border-color:#b4dfc0; }
+  .badge.partial { color: var(--yellow); background: var(--yellow-bg); border-color:#e5d18a; }
+  .badge.hard    { color: var(--red);    background: var(--red-bg);    border-color:#f5b5b0; }
+  .badge.blocked { color: #fff; background: var(--red); border-color: var(--red); }
+  .badge.separate{ color: var(--purple); background: var(--purple-bg); border-color:#d8b9ff; }
+
+  .row.blocked-row { border-color: var(--red); }
+
+  /* dependency order */
+  .dep {
+    margin: 0 10px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel); padding: 10px 12px;
+    font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .dep .n { color: var(--muted); }
+  .dep .easy { color: var(--green); }
+  .dep .hard { color: var(--red); }
+
+  /* format ref table */
+  table.fmt {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    margin: 0; border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden;
+  }
+  table.fmt th, table.fmt td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border);
+    text-align: left; vertical-align: top;
+  }
+  table.fmt th { background: var(--panel); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing:.04em; }
+  table.fmt tr:last-child td { border-bottom: none; }
+  table.fmt td.ext { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  table.fmt td.cnt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* state legend */
+  .legend { margin: 0 10px; }
+  .legend .item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+  }
+  .legend .item:last-child { border-bottom: none; }
+  .legend .mark {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .mark.plus   { color: var(--green);  background: var(--green-bg); }
+  .mark.pm     { color: var(--yellow); background: var(--yellow-bg); }
+  .mark.minus  { color: var(--red);    background: var(--red-bg); }
+  .mark.circle { color: var(--purple); background: var(--purple-bg); }
+  .mark.eq     { color: var(--muted);  background: var(--panel2); }
+  .legend .lbl { font-weight: 600; font-size: 13px; }
+  .legend .dsc { font-size: 12px; color: var(--muted); }
+
+  .grep {
+    margin: 0 10px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+    font-size: 12px; white-space: pre-wrap; overflow-x: auto;
+    color: var(--text);
+  }
+
+  /* wide screens: table becomes a real table */
+  @media (min-width: 760px) {
+    .table-wrap { padding: 0 14px; }
+    .row { grid-template-columns: 44px 90px 1fr 120px; align-items: center; }
+    .row .num { text-align: center; }
+    .row .desc { margin-top: 0; }
+    .row .badge { margin-top: 0; justify-self: end; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Conversion Table — MoH PSX → Battle for the Pacific (Wii)</h1>
+  <div class="sub">Source: Medal of Honor PSX / Underground · Host: The History Channel: Battle for the Pacific (Wii, 2008, Magic Wand Productions)</div>
+</header>
+
+<main>
+  <div class="section-title">Conversion Rows</div>
+  <div class="table-wrap" id="rows"></div>
+
+  <div class="section-title">Dependency Order</div>
+  <div class="dep" id="deps"></div>
+
+  <div class="section-title">Blockers</div>
+  <div class="table-wrap">
+    <div class="row blocked-row">
+      <div class="num">10</div>
+      <div class="body">
+        <div class="pair"><span class="src">MULA repack</span><span class="arrow">→</span><span class="dst">.mtp (13 files)</span></div>
+        <div class="desc">Gates <code>.BSD → .mtp</code> (the missions). 13 samples: <code>SHADERS.MTP</code> + <code>ZMTP/MAP01..12.MTP</code>. Fields open: <code>data_start</code>, tail, <code>-24</code> name bias.</div>
+        <span class="badge blocked">BLOCKED</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="num">9</div>
+      <div class="body">
+        <div class="pair"><span class="src">.TMD → .skin/.model</span></div>
+        <div class="desc">Geometry/skeleton binding — hardest unblocked job. 687 <code>.skin</code> + 155 <code>.model</code>.</div>
+        <span class="badge hard">HARD</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Host Format Reference (data.arc)</div>
+  <div class="table-wrap">
+    <table class="fmt">
+      <thead><tr><th>ext</th><th>count</th><th>notes</th></tr></thead>
+      <tbody id="fmtBody"></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">Tracker States</div>
+  <div class="legend" id="legend"></div>
+
+  <div class="section-title">Locate the loader functions</div>
+  <div class="grep">strings -n 5 main.dol | grep -iE \
+  'data\.arc|\.gct|\.skin|\.dsp|\.mtp|\.scr|\.spj|\.model|\.fx|\.snd|\.xi|MULA|Kynapse|KyMap|\.TIM|\.TSB|\.TMD|\.BSD|\.VAG|\.XA|\.SEQ'</div>
+</main>
+
+<script>
+const ROWS = [
+  { n:1,  src:".SND / .SEQ",            dst:".snd",          count:"10",     desc:"Plaintext sound scripts (LoadScript/LoopDay/NormalSoundStereo)", status:"ready",   statusLabel:"READY — EASIEST" },
+  { n:2,  src:".SPJ",                   dst:".spj",          count:"15",     desc:"ASCII scene manifests (WORLD.SPJ, GAMEMENU.SPJ, MAINMENU.SPJ)", status:"ready",   statusLabel:"READY" },
+  { n:3,  src:".TIM",                   dst:".gct",          count:"2,825",  desc:"TIM → RGBA8888 → GCT (BE W×H, format/mip flags, tiled payload)", status:"ready",   statusLabel:"READY — BIGGEST VOLUME" },
+  { n:4,  src:".TSB",                   dst:".gct",          count:"×N",     desc:"Split TSB → per-TIM → per-.gct; CLUT/palette handling", status:"ready",   statusLabel:"READY" },
+  { n:5,  src:".VAG",                   dst:".dsp",          count:"338",    desc:"Transcode ADPCM (VAG ↔ DSP headers/predictor)", status:"ready",   statusLabel:"READY" },
+  { n:6,  src:".XA",                    dst:".dsp",          count:"",       desc:"Decode XA → PCM → encode DSP ADPCM", status:"ready",   statusLabel:"READY" },
+  { n:7,  src:".FX",                    dst:".fx",           count:"142",    desc:"Re-author tracers/flashes/explosions", status:"ready",   statusLabel:"READY" },
+  { n:8,  src:".SCR",                   dst:".scr + .lua",   count:"222",    desc:"Port triggers/spawns/events; anim-sound via ANIMSOUND.LUA", status:"partial", statusLabel:"PARTIAL" },
+  { n:9,  src:".TMD",                   dst:".skin + .model",count:"687+155",desc:"Decode TMD geometry → rebuild as .skin mesh + .model descriptor; skeleton/binding alignment", status:"hard",    statusLabel:"HARD" },
+  { n:10, src:".BSD",                   dst:".mtp (MULA)",   count:"13",     desc:"Split BSD → map geometry → .mtp (MULA); entities → .scr; textures → .gct", status:"blocked", statusLabel:"BLOCKED — MULA REPACK" },
+  { n:11, src:"AI behaviour",           dst:"Kynapse",       count:"",       desc:"PS1 state machine → Kynapse behaviours (KyMapBuilder.xml)", status:"separate",statusLabel:"SEPARATE TRACK" },
+];
+
+const HOST_FORMATS = [
+  [".gct",  "2,825", "GCT header, BE W×H, format/mip flags, tiled payload"],
+  [".skin", "687",   "character/weapon/vehicle/prop skins"],
+  [".dsp",  "338",   "GC/Wii DSP ADPCM"],
+  [".scr",  "222",   "mission/level triggers, spawns, events"],
+  [".model","155",   "pairs with .skin + .spj"],
+  [".fx",   "142",   "tracers, flashes, explosions"],
+  [".mtp",  "13",    "MULA LE header + <II table (-24 name bias)"],
+  [".snd",  "10",    "plaintext LoadScript/LoopDay/NormalSoundStereo"],
+  [".spj",  "15",    "ASCII paths"],
+  [".thp",  "~1.47 GB", "disc video — leave untouched"],
+];
+
+const STATES = [
+  { mark:"+", cls:"plus",   lbl:"converted",        dsc:"auto-converted; host matches expected hash" },
+  { mark:"±", cls:"pm",     lbl:"converted_manual", dsc:"artist redrew the host asset — do not overwrite" },
+  { mark:"-", cls:"minus",  lbl:"blocked",          dsc:"converter exists but format is blocked (MULA)" },
+  { mark:"○", cls:"circle", lbl:"no_host_slot",     dsc:"source exists, no host slot yet" },
+  { mark:"=", cls:"eq",     lbl:"host_only",        dsc:"host asset with no MoH source — stays as-is" },
+];
+
+const DEP_ORDER = `1. .snd / .spj          ← plaintext, easiest, proves the packer round-trip
+2. .TIM → .gct          ← biggest volume, documented both ends
+3. .VAG/.XA → .dsp      ← clean ADPCM transcode
+4. .FX → .fx            ← small VFX
+5. .SCR / .LUA          ← "feels like MoH" — mission logic
+6. .TMD → .skin/.model  ← geometry (hard)
+7. .BSD → .mtp          ← BLOCKED on MULA repack
+8. Kynapse AI           ← separate track`;
+
+// ---- render rows ----
+const rowsEl = document.getElementById("rows");
+for (const r of ROWS) {
+  const el = document.createElement("div");
+  el.className = "row" + (r.status === "blocked" ? " blocked-row" : "");
+  el.innerHTML = `
+    <div class="num">${r.n}</div>
+    <div class="body">
+      <div class="pair">
+        <span class="src">${r.src}</span>
+        <span class="arrow">→</span>
+        <span class="dst">${r.dst}</span>
+        ${r.count ? `<span class="count">(${r.count})</span>` : ""}
+      </div>
+      <div class="desc">${r.desc}</div>
+      <span class="badge ${r.status}">${r.statusLabel}</span>
+    </div>`;
+  rowsEl.appendChild(el);
+}
+
+// ---- dependency order ----
+document.getElementById("deps").textContent = DEP_ORDER;
+
+// ---- format table ----
+const fmtBody = document.getElementById("fmtBody");
+for (const [ext, cnt, notes] of HOST_FORMATS) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td class="ext">${ext}</td><td class="cnt">${cnt}</td><td>${notes}</td>`;
+  fmtBody.appendChild(tr);
+}
+
+// ---- state legend ----
+const legendEl = document.getElementById("legend");
+for (const s of STATES) {
+  const el = document.createElement("div");
+  el.className = "item";
+  el.innerHTML = `
+    <span class="mark ${s.cls}">${s.mark}</span>
+    <div>
+      <div class="lbl">${s.lbl}</div>
+      <div class="dsc">${s.dsc}</div>
+    </div>`;
+  legendEl.appendChild(el);
+}
+</script>
+</body>
+</html>
