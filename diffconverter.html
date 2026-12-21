@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>MoH PSX → Battle for the Pacific (Wii)</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f6f8fa;
+    --panel2: #eaeef2;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #656d76;
+    --green: #1a7f37;
+    --green-bg: #dafbe1;
+    --yellow: #9a6700;
+    --yellow-bg: #fff8c5;
+    --red: #cf222e;
+    --red-bg: #ffebe9;
+    --purple: #8250df;
+    --purple-bg: #fbefff;
+    --header-h: 88px;
+    --tap: 44px;
+  }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Mono", Menlo, monospace;
+    display: flex; flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    padding: 10px 10px 8px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  header h1 {
+    font-size: 15px; margin: 0; font-weight: 600;
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .icon-btn {
+    flex-shrink: 0; width: 34px; height: 34px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--panel2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px; font-size: 15px; cursor: pointer;
+  }
+  .icon-btn:active { background: var(--border); }
+  .sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel2); border: 1px solid var(--border); color: var(--muted); font-weight: 500;
+  }
+  .badge.ok { color: var(--green); background: var(--green-bg); border-color: #b4dfc0; }
+  .badge.demo { color: var(--yellow); background: var(--yellow-bg); border-color: #e5d18a; }
+  nav {
+    display: flex; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: var(--header-h); z-index: 4;
+  }
+  nav button {
+    flex: 1; min-height: var(--tap);
+    background: transparent; color: var(--muted);
+    border: none; border-bottom: 2px solid transparent;
+    font: inherit; font-size: 13px; font-weight: 600; padding: 0 4px; cursor: pointer;
+  }
+  nav button.active { color: var(--text); border-bottom-color: #fd8c73; }
+  nav button .cnt {
+    display: inline-block; margin-left: 4px; font-size: 10px; padding: 1px 6px;
+    border-radius: 999px; background: var(--panel2); color: var(--muted); border: 1px solid var(--border);
+  }
+  main { flex: 1; overflow: hidden; position: relative; }
+  .pane {
+    position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overflow-anchor: none; padding: 0 0 24px; display: none; background: var(--bg);
+  }
+  .pane.active { display: block; }
+  .dir {
+    padding: 10px 14px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); font-weight: 600; background: var(--panel);
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1;
+  }
+  .item {
+    display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-height: 54px;
+    border-bottom: 1px solid var(--border); cursor: pointer; background: var(--bg);
+  }
+  .item:active { background: var(--panel); }
+  .item.missing { opacity: .65; }
+  .mark {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .mark.plus { color: var(--green); background: var(--green-bg); }
+  .mark.pm { color: var(--yellow); background: var(--yellow-bg); }
+  .mark.minus { color: var(--red); background: var(--red-bg); }
+  .mark.circle { color: var(--purple); background: var(--purple-bg); }
+  .mark.eq { color: var(--muted); background: var(--panel2); }
+  .item .body { flex: 1; min-width: 0; }
+  .item .name { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .meta { font-size: 11px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty { padding: 24px 14px; color: var(--muted); font-size: 13px; }
+  .ev {
+    margin: 10px 14px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
+    border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; font-size: 12px;
+  }
+  .ev.auto { border-left-color: var(--green); }
+  .ev.manual { border-left-color: var(--yellow); }
+  .ev.blocked { border-left-color: var(--red); }
+  .ev .t { color: var(--muted); font-size: 10px; }
+  .ev .id { font-weight: 600; margin: 3px 0; }
+  .ev .res { color: var(--muted); }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px;
+    max-width: calc(100vw - 32px); text-align: center; opacity: 0; pointer-events: none;
+    transition: .2s; z-index: 20; box-shadow: 0 8px 24px rgba(31,35,40,.15);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); }
+  @media (min-width: 760px) {
+    main { display: grid; grid-template-columns: 1fr 1fr; }
+    .pane { position: static; display: block; border-right: 1px solid var(--border); }
+    .pane:last-child { border-right: none; }
+    nav { display: none; }
+  }
+  @media (min-width: 1100px) { main { grid-template-columns: 1fr 1fr 320px; } }
+</style>
+</head>
+<body>
+<header id="topHeader">
+  <div class="header-row">
+    <h1>MoH PSX → Battle for the Pacific (Wii)</h1>
+    <button class="icon-btn" id="btnReload" aria-label="Reload">⟳</button>
+  </div>
+  <div class="sub" id="repoLine">conversion workbench</div>
+  <div class="badges">
+    <span class="badge" id="schemaBadge">schema</span>
+    <span class="badge" id="manifestBadge">typemanifest</span>
+    <span class="badge" id="stateBadge">state</span>
+  </div>
+</header>
+<nav>
+  <button data-tab="host" class="active">Host <span class="cnt" id="cHost">0</span></button>
+  <button data-tab="source">Source <span class="cnt" id="cSource">0</span></button>
+  <button data-tab="timeline">Timeline <span class="cnt" id="cTl">0</span></button>
+</nav>
+<main>
+  <section class="pane active" id="pane-host"></section>
+  <section class="pane" id="pane-source"></section>
+  <section class="pane" id="pane-timeline"></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const DEMO = {
+  schema: {
+    version: "1.0.0",
+    repo: "igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground",
+    diff_markers: { converted: "+", converted_manual: "±", blocked: "-", no_host_slot: "○", host_only: "=" }
+  },
+  manifest: { schema_version: "1.0.0", formats: [] },
+  state: {
+    schema_version: "1.0.0",
+    pairs: [
+      { id:"chars/hero_head", row:3, converter:"tim_gct",
+        source:{path:"source/chars/hero_head.tim", bytes:65536},
+        host:{path:"host/chars/hero_head.gct", bytes:131072}, state:"converted" },
+      { id:"maps/MAP07", row:10, converter:"bsd_mtp",
+        source:{path:"source/maps/MAP07.BSD", bytes:12345678},
+        host:{path:"host/MAP07.mtp", bytes:null}, state:"blocked", blocker:"MULA repack" },
+      { id:"audio/shot_rifle", row:5, converter:"vag_dsp",
+        source:{path:"source/audio/shot_rifle.vag", bytes:8192},
+        host:{path:"host/audio/shot_rifle.dsp", bytes:null}, state:"unconverted" },
+      { id:"ui/wii_only", row:3, converter:"tim_gct",
+        source:null, host:{path:"host/ui/wii_only.gct", bytes:4096}, state:"host_only" },
+    ],
+    timeline: [
+      { t:"2026-12-21T00:00:01Z", event:"auto", id:"chars/hero_head", converter:"tim_gct", result:"ok" },
+      { t:"2026-12-21T12:10:00Z", event:"auto", id:"maps/MAP07", converter:"bsd_mtp", result:"blocked", blocker:"MULA repack" },
+    ]
+  }
+};
+
+let schema = null, manifest = null, state = null;
+const $ = id => document.getElementById(id);
+let toastTimer = null;
+
+function toast(msg, kind = "ok") {
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (kind === "error" ? " error" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast"; }, 2400);
+}
+
+async function loadJSON(path, fallback) {
+  try {
+    const r = await fetch(path, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return { json: await r.json(), demo: false };
+  } catch {
+    return { json: structuredClone(fallback), demo: true };
+  }
+}
+
+function humanSize(b) {
+  if (b == null) return "—";
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+  if (b < 1073741824) return (b / 1048576).toFixed(1) + " MB";
+  return (b / 1073741824).toFixed(2) + " GB";
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => (
+    { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]
+  ));
+}
+
+function markClass(st) {
+  return st === "converted" ? "plus"
+       : st === "converted_manual" ? "pm"
+       : st === "blocked" ? "minus"
+       : st === "host_only" ? "eq"
+       : "circle";
+}
+
+function markerFor(st) {
+  return (schema && schema.diff_markers && schema.diff_markers[st]) || "?";
+}
+
+function renderPane(paneId, side) {
+  const pane = $(paneId);
+  const byDir = new Map();
+  let count = 0;
+
+  for (const p of (state.pairs || [])) {
+    const slot = p[side];
+    if (!slot || !slot.path) continue;
+    count++;
+    const dir = slot.path.split("/").slice(0, -1).join("/") || ".";
+    if (!byDir.has(dir)) byDir.set(dir, []);
+    byDir.get(dir).push({ p, slot });
+  }
+
+  pane.innerHTML = "";
+  if (!count) {
+    pane.innerHTML = `<div class="empty">No ${esc(side)} entries in conversion_state.json</div>`;
+    return count;
+  }
+
+  for (const [dir, items] of [...byDir.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const d = document.createElement("div");
+    d.className = "dir";
+    d.textContent = dir + "/";
+    pane.appendChild(d);
+
+    items.sort((a, b) => a.slot.path.localeCompare(b.slot.path));
+    for (const { p, slot } of items) {
+      const name = slot.path.split("/").pop();
+      const st = p.state || "unconverted";
+      const el = document.createElement("div");
+      el.className = "item" + (slot.bytes == null && st === "host_only" ? " missing" : "");
+      el.innerHTML = `
+        <span class="mark ${markClass(st)}">${esc(markerFor(st))}</span>
+        <div class="body">
+          <div class="name">${esc(name)}</div>
+          <div class="meta">${esc(st)}${p.blocker ? " · " + esc(p.blocker) : ""} · ${humanSize(slot.bytes)}</div>
+        </div>`;
+      el.onclick = () => toast(`${p.id} · ${st}${p.blocker ? " · " + p.blocker : ""}`, st === "blocked" ? "error" : "ok");
+      pane.appendChild(el);
+    }
+  }
+  return count;
+}
+
+function renderTimeline() {
+  const pane = $("pane-timeline");
+  const list = (state.timeline || []).slice().sort((a, b) => (a.t || "").localeCompare(b.t || ""));
+  pane.innerHTML = "";
+  if (!list.length) {
+    pane.innerHTML = `<div class="empty">No timeline events yet.</div>`;
+    return;
+  }
+  for (const ev of list) {
+    const cls = ev.event === "manual" ? "manual" : (ev.result === "blocked" ? "blocked" : "auto");
+    const d = document.createElement("div");
+    d.className = "ev " + cls;
+    d.innerHTML = `
+      <div class="t">${esc(ev.t || "")}</div>
+      <div class="id">${esc(ev.id || "")}</div>
+      <div class="res">${esc(ev.event || "")} · ${esc(ev.converter || "")} · ${esc(ev.result || (ev.by ? "by " + ev.by : ""))}${ev.blocker ? " · " + esc(ev.blocker) : ""}</div>`;
+    pane.appendChild(d);
+  }
+}
+
+function syncStickyOffsets() {
+  const h = $("topHeader").getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--header-h", Math.round(h) + "px");
+}
+
+function renderAll() {
+  const nHost = renderPane("pane-host", "host");
+  const nSource = renderPane("pane-source", "source");
+  renderTimeline();
+  $("cHost").textContent = nHost;
+  $("cSource").textContent = nSource;
+  $("cTl").textContent = (state.timeline || []).length;
+  syncStickyOffsets();
+}
+
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    $("pane-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+async function boot() {
+  const [s, m, st] = await Promise.all([
+    loadJSON("data/schema.json", DEMO.schema),
+    loadJSON("data/typemanifest.json", DEMO.manifest),
+    loadJSON("data/conversion_state.json", DEMO.state),
+  ]);
+  schema = s.json; manifest = m.json; state = st.json;
+
+  for (const [id, label, res] of [
+    ["schemaBadge", "schema", s],
+    ["manifestBadge", "typemanifest", m],
+    ["stateBadge", "state", st],
+  ]) {
+    const fmtCount = id === "manifestBadge" && Array.isArray(res.json.formats) ? ` (${res.json.formats.length})` : "";
+    $(id).textContent = `${label}: ${res.demo ? "demo" : "loaded"}${fmtCount}`;
+    $(id).className = "badge " + (res.demo ? "demo" : "ok");
+  }
+
+  $("repoLine").textContent = schema.repo || "conversion workbench";
+  renderAll();
+}
+
+$("btnReload").onclick = boot;
+window.addEventListener("resize", syncStickyOffsets);
+boot();
+</script>
+</body>
+</html>
