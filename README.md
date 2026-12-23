@@ -12,9 +12,9 @@ A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamW
 ## Base Gameplay
 [![The History Channel Battle for the Pacific Wii Gameplay](https://img.youtube.com/vi/EflobWzAjL8/hqdefault.jpg)](https://ytembed.macosxjs.com/?RWZsb2JXekFqTDg)
 
-[![Medal of Honor PSX](https://img.youtube.com/vi/x6ivwknQN54/maxresdefault.jpg)](https://ytembed.macosxjs.com/?eDZpdndrblFONTQ)
+[![Medal of Honor PSX](https://img.youtube.com/vi/x6ivwknQN54/hqdefault.jpg)](https://ytembed.macosxjs.com/?eDZpdndrblFONTQ)
 
-[![Medal of Honor Underground PSX](https://img.youtube.com/vi/cVXlboSO-U8/maxresdefault.jpg)](https://ytembed.macosxjs.com/?Y1ZYbGJvU08tVTg)
+[![Medal of Honor Underground PSX](https://img.youtube.com/vi/cVXlboSO-U8/hqdefault.jpg)](https://ytembed.macosxjs.com/?Y1ZYbGJvU08tVTg)
 
 
 ## WS11WineCX20.0.4 (macOS Big Sur 32-bit)
