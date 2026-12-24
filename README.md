@@ -37,6 +37,10 @@ A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamW
 
 [https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html](https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html)
 
+[https://classicgamezone.com/games/medal-of-honor](https://classicgamezone.com/games/medal-of-honor)
+
+[https://classicgamezone.com/games/medal-of-honor-underground](https://classicgamezone.com/games/medal-of-honor-underground)
+
 [![History Channel Battle for the Pacific Wii](https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/refs/heads/main/history-channel-battle-for-the-pacific.png)](https://vimm.net/vault/64703)
 
 [![Medal Of Honor PSX](https://raw.githubusercontent.com/igiteam/Medal-Of-Honor-PSX-Recomp/refs/heads/master/launcher_assets/img/boxart.png)](https://archive.org/details/20240525_20240525_1245)
