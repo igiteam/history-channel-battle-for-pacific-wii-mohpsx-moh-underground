@@ -25,10 +25,6 @@ A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamW
 
 
 ## Reference Links
-[https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fhistory-channel-battle-for-pacific-wii-mohpsx-moh-underground%2F39faff07a939d267c970c5b35d7fc0726b9ec52e%2Fconversion.html](https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fhistory-channel-battle-for-pacific-wii-mohpsx-moh-underground%2F39faff07a939d267c970c5b35d7fc0726b9ec52e%2Fconversion.html)
-
-[https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html](https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html)
-
 [https://github.com/dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin)
 
 [https://dolphin-emu.org/](https://dolphin-emu.org/)
@@ -36,6 +32,10 @@ A remake of Medal of Honor PSX and Medal of Honor Underground (1999/2000, DreamW
 [https://vimm.net/vault/64703](https://vimm.net/vault/64703)
 
 [Advanced%20Compiling%20__%20Jv_map.html](http://html.macosxjs.com/?url=https://github.com/igiteam/openmohaa-medal-of-honor-psx/blob/main/Advanced%20Compiling%20__%20Jv_map.html)
+
+[https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fhistory-channel-battle-for-pacific-wii-mohpsx-moh-underground%2F39faff07a939d267c970c5b35d7fc0726b9ec52e%2Fconversion.html](https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fhistory-channel-battle-for-pacific-wii-mohpsx-moh-underground%2F39faff07a939d267c970c5b35d7fc0726b9ec52e%2Fconversion.html)
+
+[https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html](https://html.macosxjs.com/?https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/39faff07a939d267c970c5b35d7fc0726b9ec52e/diffconverter.html)
 
 [![History Channel Battle for the Pacific Wii](https://raw.githubusercontent.com/igiteam/history-channel-battle-for-pacific-wii-mohpsx-moh-underground/refs/heads/main/history-channel-battle-for-the-pacific.png)](https://vimm.net/vault/64703)
 
